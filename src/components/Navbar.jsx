@@ -51,8 +51,12 @@ export default function Navbar() {
             href="#home"
             className="group flex items-center gap-2.5 text-slate-100 hover:text-white transition-colors"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-              <Code className="w-5 h-5" />
+            <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-indigo-500/40 shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform bg-slate-800">
+              <img 
+                src={personalInfo.avatar || "/profile.jpg"} 
+                alt={personalInfo.name}
+                className="w-full h-full object-cover object-[center_16%]"
+              />
             </div>
             <div className="flex flex-col">
               <span className="font-bold text-lg tracking-tight group-hover:text-indigo-400 transition-colors">

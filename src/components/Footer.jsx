@@ -23,8 +23,12 @@ export default function Footer() {
           {/* Brand & Tagline */}
           <div className="space-y-2 text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-sm shadow-sm">
-                <Code className="w-4 h-4" />
+              <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-indigo-500/40 shadow-sm bg-slate-800 flex-shrink-0">
+                <img 
+                  src={personalInfo.avatar || "/profile.jpg"} 
+                  alt={personalInfo.name}
+                  className="w-full h-full object-cover object-[center_16%]"
+                />
               </div>
               <span className="font-bold text-lg text-white tracking-tight">
                 {personalInfo.name}

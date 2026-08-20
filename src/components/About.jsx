@@ -68,17 +68,48 @@ export default function About() {
           
           {/* Left Column: Narrative Bio */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800/80 space-y-4">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <span>Who I Am</span>
-                <span className="w-12 h-0.5 bg-indigo-500 rounded-full"></span>
-              </h3>
+            <div className="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800/80 space-y-6">
+              
+              {/* Profile Intro Header */}
+              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-5 border-b border-slate-800/80">
+                <div className="relative group flex-shrink-0">
+                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-indigo-500/40 shadow-lg shadow-indigo-500/20 group-hover:border-cyan-400/60 transition-all duration-300">
+                    <img 
+                      src={personalInfo.avatar || "/profile.jpg"} 
+                      alt={personalInfo.name} 
+                      className="w-full h-full object-cover object-[center_16%] group-hover:scale-105 transition-transform duration-300" 
+                    />
+                  </div>
+                  <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-slate-900 border-2 border-slate-800 flex items-center justify-center shadow-md">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  </div>
+                </div>
 
-              {personalInfo.about.bio.map((paragraph, index) => (
-                <p key={index} className="text-slate-300 leading-relaxed text-sm sm:text-base">
-                  {paragraph}
-                </p>
-              ))}
+                <div className="text-center sm:text-left space-y-1.5 flex-1">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-indigo-950/80 border border-indigo-500/30 text-xs font-mono text-cyan-300">
+                    <span>Full Stack & Frontend Developer</span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                    {personalInfo.name}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-400">
+                    B.Tech Student at <span className="text-slate-200 font-medium">SVIET Patiala, Punjab</span>
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                  <span>Who I Am</span>
+                  <span className="w-12 h-0.5 bg-indigo-500 rounded-full"></span>
+                </h3>
+
+                {personalInfo.about.bio.map((paragraph, index) => (
+                  <p key={index} className="text-slate-300 leading-relaxed text-sm sm:text-base">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
 
               {/* Core Tenets */}
               <div className="pt-4 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3">

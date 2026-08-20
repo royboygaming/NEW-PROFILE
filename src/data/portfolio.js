@@ -1,6 +1,8 @@
 export const personalInfo = {
   name: "Sidharth Roy",
   role: "Full Stack & Frontend Developer",
+  avatar: "/profile.jpg",
+  photo: "/profile.jpg",
   shortRoles: [
     "Full Stack Developer",
     "Frontend Specialist",

@@ -8,12 +8,15 @@ import {
   Terminal, 
   Sparkles, 
   MapPin, 
-  GraduationCap 
+  GraduationCap,
+  User,
+  Code2
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
 export default function Hero() {
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState('profile');
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -147,69 +150,172 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Interactive Code & Profile Card */}
+          {/* Right Column: Interactive Profile & Code Showcase */}
           <div className="flex-1 w-full max-w-lg">
-            <div className="glass-card rounded-2xl p-6 border border-slate-700/80 shadow-2xl relative group hover:border-indigo-500/40 transition-all duration-300">
+            <div className="glass-card rounded-2xl p-5 sm:p-6 border border-slate-700/80 shadow-2xl relative group hover:border-indigo-500/40 transition-all duration-300">
               
-              {/* Window Header */}
+              {/* Window Header with Tab Switcher */}
               <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
                   <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
                   <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400 bg-slate-900/80 px-2.5 py-1 rounded-md border border-slate-800">
-                  <Terminal className="w-3.5 h-3.5 text-indigo-400" />
-                  <span>sidharth.config.js</span>
+
+                {/* Tabs */}
+                <div className="flex items-center gap-1 bg-slate-900/90 p-1 rounded-lg border border-slate-800 text-xs font-mono">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('profile')}
+                    className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-all cursor-pointer ${
+                      activeTab === 'profile'
+                        ? 'bg-indigo-600 text-white font-semibold shadow-sm'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <User className="w-3.5 h-3.5" />
+                    <span>Profile</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('code')}
+                    className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-all cursor-pointer ${
+                      activeTab === 'code'
+                        ? 'bg-indigo-600 text-white font-semibold shadow-sm'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <Terminal className="w-3.5 h-3.5" />
+                    <span>Config</span>
+                  </button>
                 </div>
-                <div className="text-xs text-slate-500 font-mono">React 18</div>
+
+                <div className="text-xs text-slate-500 font-mono hidden sm:block">React 18</div>
               </div>
 
-              {/* Code Snippet Display */}
-              <div className="font-mono text-xs sm:text-sm space-y-2 text-slate-300 overflow-x-auto">
-                <p>
-                  <span className="text-rose-400">const</span> <span className="text-yellow-300">developer</span> = &#123;
-                </p>
-                <div className="pl-4 space-y-1">
-                  <p>
-                    <span className="text-slate-400">name:</span> <span className="text-emerald-300">"{personalInfo.name}"</span>,
-                  </p>
-                  <p>
-                    <span className="text-slate-400">status:</span> <span className="text-emerald-300">"Undergraduate Student"</span>,
-                  </p>
-                  <p>
-                    <span className="text-slate-400">institution:</span> <span className="text-emerald-300">"SVIET, Patiala"</span>,
-                  </p>
-                  <p>
-                    <span className="text-slate-400">primaryLanguages:</span> [
-                    <span className="text-cyan-300">"JavaScript"</span>, 
-                    <span className="text-cyan-300">"Python"</span>, 
-                    <span className="text-cyan-300">"Java"</span>, 
-                    <span className="text-cyan-300">"C++"</span>],
-                  </p>
-                  <p>
-                    <span className="text-slate-400">frontendStack:</span> [
-                    <span className="text-indigo-300">"React"</span>, 
-                    <span className="text-indigo-300">"Tailwind CSS"</span>, 
-                    <span className="text-indigo-300">"HTML5/CSS3"</span>],
-                  </p>
-                  <p>
-                    <span className="text-slate-400">mindset:</span> <span className="text-amber-300">"Clean Code & Continuous Learning"</span>
-                  </p>
-                </div>
-                <p>&#125;;</p>
-              </div>
+              {/* Tab 1: Profile Image View */}
+              {activeTab === 'profile' ? (
+                <div className="space-y-4">
+                  <div className="relative rounded-xl overflow-hidden border border-slate-700/60 bg-slate-900 group/img shadow-xl">
+                    <img 
+                      src={personalInfo.avatar || "/profile.jpg"} 
+                      alt={personalInfo.name} 
+                      className="w-full h-[360px] sm:h-[400px] object-cover object-[center_16%] group-hover/img:scale-105 transition-transform duration-500"
+                    />
 
-              {/* Card Footer Status */}
-              <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-mono">
-                <div className="flex items-center gap-1.5 text-emerald-400">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Ready to collaborate</span>
+                    {/* Gradient Overlay for bottom readability */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#090d16] via-[#090d16]/30 to-transparent pointer-events-none" />
+
+                    {/* Top Status Badge */}
+                    <div className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-emerald-500/30 text-emerald-400 text-xs font-medium shadow-lg">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                      <span>Available for Hire</span>
+                    </div>
+
+                    {/* Bottom Details Overlay */}
+                    <div className="absolute bottom-3 left-3 right-3 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <h3 className="text-white font-bold text-lg sm:text-xl drop-shadow-md">
+                            {personalInfo.name}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-cyan-300 font-mono drop-shadow">
+                            {personalInfo.role}
+                          </p>
+                        </div>
+                        <div className="px-2.5 py-1 rounded-lg bg-indigo-950/90 backdrop-blur-md border border-indigo-500/40 text-indigo-300 text-xs font-mono shadow-sm">
+                          SVIET Patiala
+                        </div>
+                      </div>
+
+                      {/* Tech Pills */}
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        <span className="text-[11px] px-2 py-0.5 rounded-md bg-slate-900/90 backdrop-blur-md text-cyan-300 border border-slate-700/80 font-mono">
+                          ⚛️ React
+                        </span>
+                        <span className="text-[11px] px-2 py-0.5 rounded-md bg-slate-900/90 backdrop-blur-md text-indigo-300 border border-slate-700/80 font-mono">
+                          🎨 Tailwind
+                        </span>
+                        <span className="text-[11px] px-2 py-0.5 rounded-md bg-slate-900/90 backdrop-blur-md text-amber-300 border border-slate-700/80 font-mono">
+                          ⚡ JavaScript
+                        </span>
+                        <span className="text-[11px] px-2 py-0.5 rounded-md bg-slate-900/90 backdrop-blur-md text-emerald-300 border border-slate-700/80 font-mono">
+                          🐍 Python
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card Footer Status */}
+                  <div className="pt-2 flex items-center justify-between text-xs text-slate-400 font-mono">
+                    <div className="flex items-center gap-1.5 text-emerald-400">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Ready to collaborate</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('code')}
+                      className="text-slate-400 hover:text-indigo-400 flex items-center gap-1 transition-colors group/btn cursor-pointer"
+                    >
+                      <span>View config code</span>
+                      <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-0.5 transition-transform" />
+                    </button>
+                  </div>
                 </div>
-                <div className="text-slate-500">
-                  Patiala, Punjab
+              ) : (
+                /* Tab 2: Code Snippet Display */
+                <div>
+                  <div className="font-mono text-xs sm:text-sm space-y-2 text-slate-300 overflow-x-auto min-h-[360px] sm:min-h-[400px] flex flex-col justify-center">
+                    <p>
+                      <span className="text-rose-400">const</span> <span className="text-yellow-300">developer</span> = &#123;
+                    </p>
+                    <div className="pl-4 space-y-1">
+                      <p>
+                        <span className="text-slate-400">name:</span> <span className="text-emerald-300">"{personalInfo.name}"</span>,
+                      </p>
+                      <p>
+                        <span className="text-slate-400">status:</span> <span className="text-emerald-300">"Undergraduate Student"</span>,
+                      </p>
+                      <p>
+                        <span className="text-slate-400">institution:</span> <span className="text-emerald-300">"SVIET, Patiala"</span>,
+                      </p>
+                      <p>
+                        <span className="text-slate-400">primaryLanguages:</span> [
+                        <span className="text-cyan-300">"JavaScript"</span>, 
+                        <span className="text-cyan-300">"Python"</span>, 
+                        <span className="text-cyan-300">"Java"</span>, 
+                        <span className="text-cyan-300">"C++"</span>],
+                      </p>
+                      <p>
+                        <span className="text-slate-400">frontendStack:</span> [
+                        <span className="text-indigo-300">"React"</span>, 
+                        <span className="text-indigo-300">"Tailwind CSS"</span>, 
+                        <span className="text-indigo-300">"HTML5/CSS3"</span>],
+                      </p>
+                      <p>
+                        <span className="text-slate-400">mindset:</span> <span className="text-amber-300">"Clean Code & Continuous Learning"</span>
+                      </p>
+                    </div>
+                    <p>&#125;;</p>
+                  </div>
+
+                  {/* Card Footer Status */}
+                  <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-mono">
+                    <div className="flex items-center gap-1.5 text-emerald-400">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Ready to collaborate</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('profile')}
+                      className="text-slate-400 hover:text-cyan-400 flex items-center gap-1 transition-colors group/btn cursor-pointer"
+                    >
+                      <span>View profile photo</span>
+                      <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-0.5 transition-transform" />
+                    </button>
+                  </div>
                 </div>
-              </div>
+              )}
 
             </div>
           </div>
